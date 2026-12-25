@@ -1,0 +1,33 @@
+name: Organizar archivos de frases
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mover:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Mover archivos M4A
+        run: |
+          mkdir -p frases
+
+          for i in {1..120}; do
+            if [ -f "frase${i}.m4a" ]; then
+              mv "frase${i}.m4a" frases/
+            fi
+          done
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Mover frases a su carpeta" || echo "No hay cambios"
+          git push
