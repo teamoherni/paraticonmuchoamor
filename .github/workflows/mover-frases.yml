@@ -1,4 +1,4 @@
-name: Organizar archivos de frases
+name: Organizar archivos de audios
 
 on:
   workflow_dispatch:
@@ -16,11 +16,11 @@ jobs:
 
       - name: Mover archivos M4A
         run: |
-          mkdir -p auidos
+          mkdir -p audios
 
           for i in {1..120}; do
-            if [ -f "frase${i}.m4a" ]; then
-              mv "frase${i}.m4a" audios/
+            if [ -f "frases/frase${i}.m4a" ]; then
+              mv "frases/frase${i}.m4a" audios/
             fi
           done
 
@@ -29,5 +29,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Mover frases a su carpeta" || echo "No hay cambios"
+          git commit -m "Mover audios a su carpeta" || echo "No hay cambios"
           git push
