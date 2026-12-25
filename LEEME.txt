@@ -1,8 +1,8 @@
-Coloca aquí tus 100 notas de voz leyendo cada frase del frasco con estos nombres exactos:
-frase1.mp3
-frase2.mp3
-frase3.mp3
+Coloca aquí tus 20 canciones con estos nombres exactos:
+cancion1.mp3
+cancion2.mp3
+cancion3.mp3
 ...
-frase100.mp3
+cancion20.mp3
 
-Consejo para Netlify: guarda cada audio en .mp3 ligero (96-128 kbps o mono) para que carguen rapidísimo en el celular.
+Luego abre data.js y cambia el título, artista y nota de cada canción si lo deseas.
