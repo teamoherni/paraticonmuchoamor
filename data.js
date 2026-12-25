@@ -14,7 +14,7 @@ const CANCIONES = [
     "id": 2,
     "titulo": "Nobody New",
     "artista": "The Marías",
-    "nota": "La escucho pensando en ti, en lo bonito que es tenerte y en lo mucho que quisiera tenerte más cerca. No hay naide nuevo ni habrá alguien más, por que no quiero a alguien diferente, solo te quiero a ti, pero cerquita",
+    "nota": "La escucho pensando en ti, en lo bonito que es tenerte y en lo mucho que quisiera tenerte más cerca. No hay nadie nuevo ni habrá alguien más, por que no quiero a alguien diferente, solo te quiero a ti, pero cerquita",
     "src": "musica/cancion2.mp3"
   },
   {
@@ -35,7 +35,7 @@ const CANCIONES = [
     "id": 5,
     "titulo": "SonrisitaS",
     "artista": "Locheras De Perro",
-    "nota": "Fue una de las primeras canciones que me mandaste y desde que la escuché me encantó. No paraba de cantarla y hasta ahora, cada vez que suena me acuerdo de ti. Se cinvirtio en una de esas canciones que  siempre me llevan a ti",
+    "nota": "Fue una de las primeras canciones que me mandaste y desde que la escuché me encantó. No paraba de cantarla y hasta ahora, cada vez que suena me acuerdo de ti. Se convirtio en una de esas canciones que  siempre me llevan a ti",
     "src": "musica/cancion5.mp3"
   },
   {
