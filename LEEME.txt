@@ -1,0 +1,8 @@
+Coloca aquí tus 20 canciones con estos nombres exactos:
+cancion1.mp3
+cancion2.mp3
+cancion3.mp3
+...
+cancion20.mp3
+
+Luego abre data.js y cambia el título, artista y nota de cada canción si lo deseas.
