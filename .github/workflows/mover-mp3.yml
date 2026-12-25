@@ -1,0 +1,33 @@
+name: Organizar archivos MP3
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mover:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Mover canciones
+        run: |
+          mkdir -p music
+
+          for i in {1..20}; do
+            if [ -f "cancion${i}.mp3" ]; then
+              mv "cancion${i}.mp3" music/
+            fi
+          done
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Mover canciones a music" || echo "No hay cambios"
+          git push
