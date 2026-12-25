@@ -1,0 +1,22 @@
+CÓMO SUBIR TU PÁGINA v2 (3D) A NETLIFY
+======================================
+
+1. Descomprime regalo_netlify_v2.zip.
+   Dentro encontrarás:
+   - index.html
+   - style.css
+   - data.js  <-- AQUÍ editas títulos de las 20 canciones, poemas, 100 frases e idiomas
+   - script.js (lógica 3D, Hollow Knight, reproductor y voz)
+   - carpeta musica/  (pon cancion1.mp3 ... cancion20.mp3)
+   - carpeta audios/  (pon frase1.mp3 ... frase100.mp3)
+
+2. Abre data.js con el Bloc de notas o VS Code para:
+   - Cambiar los nombres y notas de las 20 canciones (ya enlazan a musica/cancion1.mp3 ... cancion20.mp3).
+   - Reemplazar las 100 frases del frasco por tus frases exactas (ya enlazan a audios/frase1.mp3 ... frase100.mp3).
+   - Los 10 poemas que enviaste ya están completos y listos.
+
+3. Consejo de peso para Netlify:
+   - Comprime los audios de voz a MP3 96-128 kbps (mono) para que la carpeta sea ligera y cargue rápido.
+
+4. Entra a https://app.netlify.com/drop y arrastra toda la carpeta completa.
+   ¡Listo! Tendrás tu enlace para enviárselo a Hernan.

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Hernan, Herni, mi amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Silkscreen:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js para el Frasco 3D y la Flor de Loto 3D -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- =========================================================
+       PANTALLA DE CARGA: Caballero de Hollow Knight corriendo
+       ========================================================= -->
+  <div id="loader-screen" class="loader-screen" role="dialog" aria-label="Pantalla de carga">
+    <div class="loader-inner">
+      <p class="loader-kicker">Hallownest · Pandora · Dream Land</p>
+
+      <div class="knight-track" aria-hidden="true">
+        <div class="knight-runner" id="knight-runner">
+          <!-- Partículas de alma detrás del caballero -->
+          <div class="soul-trail">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <!-- Silueta minimalista del pequeño caballero corriendo -->
+          <svg class="knight-svg" viewBox="0 0 80 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Capa ondeando -->
+            <path class="knight-cloak" d="M36 42 C24 44, 14 54, 10 66 C18 68, 25 65, 30 62 L32 70 C39 67, 45 64, 50 59 L46 42 Z" fill="#182721" stroke="#39ff88" stroke-opacity="0.45" stroke-width="1.2"/>
+            <!-- Cuerno izquierdo -->
+            <path d="M29 22 C24 14, 24 6, 30 2 C31 9, 34 14, 38 18 Z" fill="#edf7f1"/>
+            <!-- Cuerno derecho -->
+            <path d="M51 22 C56 14, 56 6, 50 2 C49 9, 46 14, 42 18 Z" fill="#edf7f1"/>
+            <!-- Máscara / cabeza -->
+            <ellipse cx="40" cy="29" rx="16" ry="14" fill="#edf7f1"/>
+            <!-- Ojos -->
+            <ellipse cx="35.5" cy="30.5" rx="3.4" ry="4.4" fill="#030604"/>
+            <ellipse cx="45.5" cy="30.5" rx="3.4" ry="4.4" fill="#030604"/>
+            <!-- Pequeño destello verde en los ojos -->
+            <circle cx="36.2" cy="29" r="0.8" fill="#6fffac" opacity="0.65"/>
+            <circle cx="46.2" cy="29" r="0.8" fill="#6fffac" opacity="0.65"/>
+            <!-- Piernas corriendo -->
+            <rect class="knight-leg leg-a" x="33" y="64" width="4.2" height="14" rx="2" fill="#0d1713" stroke="#39ff88" stroke-opacity="0.4" stroke-width="0.9"/>
+            <rect class="knight-leg leg-b" x="43" y="64" width="4.2" height="14" rx="2" fill="#0d1713" stroke="#39ff88" stroke-opacity="0.4" stroke-width="0.9"/>
+          </svg>
+        </div>
+        <div class="knight-ground"></div>
+      </div>
+
+      <h1 class="loader-title">Para Hernan, Herni, mi amor</h1>
+      <p class="loader-sub" id="loader-status">Preparando nuestro pequeño universo...</p>
+
+      <div class="loader-bar-wrap">
+        <div class="loader-bar-fill" id="loader-bar-fill"></div>
+      </div>
+
+      <button id="btn-enter" class="btn-neon btn-enter hidden" type="button">
+        Toca para entrar ♡
+      </button>
+
+      <button id="btn-skip-loader" class="loader-skip" type="button">Saltar animación</button>
+    </div>
+  </div>
+
+  <!-- Lienzo ambiental: tulipanes, brillitos y mini esmeraldas/píxeles -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navegación superior -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text">Para Hernan, Herni, mi amor</span>
+      <span class="brand-tag" title="Dúo favorito">DUO</span>
+    </div>
+    <nav class="main-nav" aria-label="Secciones principales">
+      <button class="nav-btn active" data-tab="inicio" type="button">Inicio</button>
+      <button class="nav-btn" data-tab="poemas" type="button">Poemas</button>
+      <button class="nav-btn" data-tab="canciones" type="button">Canciones</button>
+      <button class="nav-btn" data-tab="frasco" type="button">Frasco de estrellas</button>
+      <button class="nav-btn" data-tab="loto" type="button">Flor de Loto</button>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="container">
+    <!-- Hero compacto -->
+    <section class="hero">
+      <p class="hero-kicker">Hallownest · Pandora · Nuestro mundo</p>
+      <h1 class="hero-title">Donde estés tú, siempre será mi lugar</h1>
+    </section>
+
+    <!-- Sección 0: Inicio (carta principal) -->
+    <section id="tab-inicio" class="tab-panel active" role="tabpanel">
+      <article class="hud-card welcome-letter">
+        <span class="welcome-badge">Para Hernan, Herni, mi amor ♡</span>
+        <h2 class="welcome-title">¿Por qué hice esta página? ♡</h2>
+        <div class="welcome-body">
+          <p>Hice esta pequeña página porque te amo muchísimo y quería encontrar una forma diferente de demostrártelo. Quería crear algo que fuera solamente tuyo, un pequeño espacio donde pudiera guardar un poquito de todo lo que siento por ti.</p>
+          <p>Mientras la hacía, pensé muchísimo en ti. En cada canción, cada poema, cada frase y cada pequeño detalle. Nada está aquí por casualidad, porque detrás de cada parte hay un pensamiento, un recuerdo o un sentimiento que me recuerda a ti.</p>
+          <p>Quería que, al recorrer esta página, pudieras sentir aunque sea un poquito de todo el amor que te tengo. Que cada vez que la visites recuerdes cuánto significas para mí y lo feliz que me hace tenerte en mi vida.</p>
+          <p>También quiero que sepas que, sin importar la distancia, los días difíciles o las circunstancias, siempre voy a estar para ti. Quiero acompañarte, apoyarte, escucharte y seguir dando lo mejor de mí por nosotros.</p>
+          <p>Quizás no sea el regalo más grande del mundo, pero está hecho con muchísimo amor, paciencia y una ilusión enorme de que te guste.</p>
+          <p class="welcome-highlight"><strong>Esta página es para ti, Hernan. Cada rincón tiene algo de mí y, sobre todo, muchísimo de ti. Porque te amo, y quería que existiera un lugar donde pudieras encontrarlo escrito de mil maneras diferentes.</strong></p>
+          <p class="welcome-sign">Con todo mi amor, para ti. ♡</p>
+        </div>
+        <div class="welcome-actions">
+          <button class="btn-neon" type="button" data-go-tab="poemas">Leer los poemas</button>
+          <button class="btn-ghost" type="button" data-go-tab="canciones">Ir a las canciones</button>
+          <button class="btn-ghost" type="button" data-go-tab="frasco">Abrir el frasco 3D</button>
+          <button class="btn-ghost" type="button" data-go-tab="loto">Ver la flor de loto 3D</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Sección 1: Poemas -->
+    <section id="tab-poemas" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Poemas para leer despacio</h2>
+        <p class="section-desc">Toca cualquier tarjeta para abrir el poema completo mientras suena la música.</p>
+      </div>
+      <div id="poems-grid" class="poems-grid"></div>
+    </section>
+
+    <!-- Sección 2: Canciones (20 archivos MP3 reales) -->
+    <section id="tab-canciones" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>20 canciones que me recuerdan a ti</h2>
+      </div>
+      <div id="songs-grid" class="songs-grid"></div>
+      <p class="hint-note hint-romantic">
+        Y todavía me faltan tantas canciones por dedicarte, porque ninguna lista sería suficiente para reunir todo lo que siento por ti. Esta historia todavía tiene mucha música por delante.
+      </p>
+    </section>
+
+    <!-- Sección 3: Frasco 3D de 120 estrellas + notas de voz -->
+    <section id="tab-frasco" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Frasco de 120 estrellas</h2>
+        <p class="section-desc">Arrastra el frasco para girarlo. Cada estrella tiene una frase distinta y espacio para mi nota de voz.</p>
+      </div>
+
+      <div class="jar-stage">
+        <div class="scene-card jar-scene-card">
+          <div id="jar-3d-wrap" class="canvas-3d-wrap" aria-label="Frasco interactivo"></div>
+          <span class="scene-hint">Arrastra para girar · Órbita Planet Hotline</span>
+        </div>
+
+        <div class="jar-info">
+          <div class="hud-card jar-counter-card">
+            <span class="jar-count-num" id="jar-remaining">120</span>
+            <span class="jar-count-label">estrellas por descubrir</span>
+            <div class="jar-progress-bar">
+              <div class="jar-progress-fill" id="jar-progress-fill"></div>
+            </div>
+            <span class="jar-count-sub" id="jar-opened-text">0 de 120 abiertas</span>
+          </div>
+
+          <div class="jar-actions">
+            <button id="btn-draw-star" class="btn-neon" type="button">★ Sacar una estrella</button>
+            <button id="btn-reset-jar" class="btn-ghost" type="button">Llenar de nuevo</button>
+          </div>
+
+        </div>
+      </div>
+
+      <article class="hud-card jar-dedication jar-dedication-wide">
+        <p class="jar-ded-title">120 estrellas, 120 pedacitos de mí para ti.</p>
+        <p>Amor, dentro de este frasco encontrarás ciento veinte pequeñas estrellas. Cada una guarda una frase que grabé con mi voz, pensando en ti y en lo mucho que te amo.</p>
+        <p>Cuando quieras escucharme, cuando me extrañes, cuando tengas un día difícil o simplemente cuando necesites recordar lo especial que eres para mí, toma una estrellita y déjame acompañarte con mis palabras.</p>
+        <p>No importa cuál elijas, todas tienen algo en común: fueron hechas con muchísimo amor para ti.</p>
+        <p>Y recuerda que, aunque no siempre pueda estar a tu lado, siempre habrá un pedacito de mí esperándote aquí.</p>
+        <p class="jar-ded-sign">Con todo mi amor, para ti.</p>
+      </article>
+
+      <div class="opened-section">
+        <h3 class="opened-title">Estrellas descubiertas</h3>
+        <div id="opened-stars-list" class="opened-stars-list">
+          <p class="empty-state">Aún no has sacado ninguna estrella. Pulsa «Sacar una estrella» para empezar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 4: Flor de Loto -->
+    <section id="tab-loto" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Flor de Loto de «Te amo»</h2>
+        <p class="section-desc">Una flor de loto rosa formada por «te amo» en diferentes idiomas. Arrástrala para moverla en 360°.</p>
+      </div>
+
+      <div class="lotus-stage">
+        <div class="scene-card lotus-scene-card">
+          <div id="lotus-3d-wrap" class="canvas-3d-wrap" aria-label="Flor de loto"></div>
+          <span class="scene-hint">Arrastra para rotar 360° · Rueda/pellizco para acercar y enfocar las letras</span>
+        </div>
+
+        <div class="lotus-controls">
+          <button id="btn-toggle-lotus" class="btn-neon" type="button">▶ Ver florecer</button>
+          <button id="btn-lotus-auto" class="btn-ghost" type="button">Auto-giro: No</button>
+        </div>
+        <div class="lotus-timeline">
+          <span class="time-label">Capullo</span>
+          <input id="lotus-bloom-slider" class="progress-slider" type="range" min="0" max="100" value="0" aria-label="Apertura del loto" />
+          <span class="time-label">Abierta</span>
+        </div>
+
+        <div class="hud-card lotus-readout">
+          <p class="lotus-phrase" id="lotus-phrase">Te amo</p>
+          <p class="lotus-meta" id="lotus-meta">Español — El primero, el de siempre y el que más siento.</p>
+        </div>
+
+        <div id="lotus-pills" class="lotus-pills" aria-label="Idiomas en la flor de loto"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Easter egg sutil de Kirby en la esquina inferior izquierda encima del reproductor -->
+  <button id="kirby-easter" class="kirby-easter" type="button" title="Una estrella para Hernan" aria-label="Sorpresa estrella">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+      <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+    </svg>
+  </button>
+
+  <!-- Modal para leer poemas o estrella con nota de voz -->
+  <div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card hud-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Cerrar">&times;</button>
+      <div class="modal-badge" id="modal-badge"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div class="modal-body" id="modal-body"></div>
+
+      <!-- Reproductor de nota de voz (solo visible en estrellas) -->
+      <div id="voice-player" class="voice-player hidden">
+        <button id="btn-voice-play" class="voice-play-btn" type="button" aria-label="Escuchar nota de voz">
+          <svg id="voice-icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="voice-icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="hidden"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="voice-meta">
+          <span class="voice-label" id="voice-label">Escuchar mi voz</span>
+          <div class="voice-bar"><div class="voice-bar-fill" id="voice-bar-fill"></div></div>
+        </div>
+        <span class="voice-file-hint" id="voice-file-hint"></span>
+      </div>
+
+      <p class="modal-footer-note" id="modal-footer-note"></p>
+    </div>
+  </div>
+
+  <!-- Reproductor persistente inferior (solo archivos reales cancion1.mp3..cancion20.mp3) -->
+  <footer class="music-player" aria-label="Reproductor de música">
+    <div class="player-track">
+      <div class="player-disc" id="player-disc" aria-hidden="true">
+        <span class="disc-core"></span>
+      </div>
+      <div class="player-info">
+        <span class="player-title" id="player-title">Canción 1</span>
+        <span class="player-artist" id="player-artist">musica/cancion1.mp3</span>
+      </div>
+    </div>
+
+    <div class="player-center">
+      <div class="player-controls">
+        <button id="btn-prev" class="icon-btn" type="button" aria-label="Canción anterior">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button id="btn-play" class="play-btn" type="button" aria-label="Reproducir o pausar">
+          <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="hidden"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button id="btn-next" class="icon-btn" type="button" aria-label="Siguiente canción">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+      <div class="player-progress-wrap">
+        <span class="time-label" id="time-current">0:00</span>
+        <input id="progress-slider" class="progress-slider" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción" />
+        <span class="time-label" id="time-total">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="Silenciar o activar sonido">
+        <svg id="icon-vol" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg id="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="hidden"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+      <input id="volume-slider" class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volumen" />
+    </div>
+  </footer>
+
+  <!-- Estrella animada volando (del frasco al centro / del centro a descubiertas) -->
+  <div id="flying-star-fx" class="flying-star-fx" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+  </div>
+
+  <!-- Toast discreto -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
