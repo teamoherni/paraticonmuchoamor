@@ -3,7 +3,7 @@
    - Pantalla de carga de Hollow Knight
    - Reproductor MP3 real (cancion1.mp3 ... cancion20.mp3)
    - Poemas completos (poemas.txt)
-   - Frasco 3D (Three.js) con 100 estrellas y notas de voz (frase1..100.M4A)
+   - Frasco 3D (Three.js) con 100 estrellas y notas de voz (frase1..100.m4a)
    - Flor de Loto 3D (Three.js) giratoria con «te amo» en 18 idiomas
    - Tulipanes, brillitos y mini esmeraldas/píxeles (Minecraft)
    ===================================================================== */
